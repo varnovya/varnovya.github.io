@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Varnovya — Original Comics &amp; Episodes</title>
+  <meta name="description" content="Read original serialized comics and episodes exclusively on Varnovya." />
+  <style>
+    :root {
+      --bg-main: #0a0a0f;
+      --bg-card: #14141d;
+      --bg-card-hover: #1c1c28;
+      --border: #262636;
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1b5;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --badge-bg: rgba(225, 29, 72, 0.14);
+      --radius: 14px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 10, 15, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), #9f1239);
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+      flex: 1;
+    }
+
+    /* Hero / Featured Comic */
+    .hero-card {
+      background: linear-gradient(145deg, #161622 0%, #101018 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 36px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .cover-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #271525, #141422);
+      border: 1px solid var(--border);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover-fallback {
+      padding: 20px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-size: 1rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: #fb7185;
+      border: 1px solid rgba(225, 29, 72, 0.28);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .badge.neutral {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      border-color: var(--border);
+    }
+
+    .hero-title {
+      font-size: clamp(1.65rem, 3.2vw, 2.4rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero-summary {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      margin-bottom: 22px;
+      max-width: 640px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+    }
+
+    .hero-meta strong {
+      color: var(--text-primary);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(225, 29, 72, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: #1d1d2a;
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #262638;
+      border-color: #3a3a52;
+    }
+
+    /* Series Switcher (Shows if you add 2+ comics) */
+    .series-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .series-tab {
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .series-tab.active,
+    .series-tab:hover {
+      background: var(--badge-bg);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .episode-count {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Episode List */
+    .episodes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    .episode-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .episode-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(225, 29, 72, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .ep-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .ep-thumb {
+      width: 68px;
+      height: 86px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #271525, #181826);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #fb7185;
+      font-size: 1rem;
+    }
+
+    .ep-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ep-info {
+      min-width: 0;
+    }
+
+    .ep-number {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fb7185;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 3px;
+    }
+
+    .ep-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+
+    .ep-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .ep-date {
+      font-size: 0.78rem;
+      color: #7c7c94;
+      margin-top: 6px;
+    }
+
+    .ep-action {
+      flex-shrink: 0;
+    }
+
+    .read-pill {
+      padding: 9px 16px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .read-pill.soon {
+      background: #242434;
+      color: var(--text-secondary);
+    }
+
+    /* Community / Socials */
+    .community-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      text-align: center;
+    }
+
+    .community-box h2 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .community-box p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      max-width: 540px;
+      margin: 0 auto 20px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      background: #08080c;
+    }
+
+    /* PDF Reader Modal */
+    .reader-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: #07070b;
+      display: none;
+      flex-direction: column;
+    }
+
+    .reader-modal.open {
+      display: flex;
+    }
+
+    .reader-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: #12121a;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .reader-title-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .reader-series {
+      font-size: 0.74rem;
+      color: #fb7185;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+    }
+
+    .reader-ep-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .reader-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .reader-btn {
+      padding: 8px 13px;
+      border-radius: 8px;
+      background: #1f1f2d;
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .reader-btn:hover:not(:disabled) {
+      background: #2c2c40;
+    }
+
+    .reader-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .reader-btn.close-btn {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .reader-body {
+      flex: 1;
+      position: relative;
+      background: #0d0d14;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .reader-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      flex: 1;
+      background: #111;
+    }
+
+    .reader-empty {
+      margin: auto;
+      text-align: center;
+      padding: 30px;
+      max-width: 420px;
+      color: var(--text-secondary);
+    }
+
+    .reader-empty h3 {
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 18px;
+        gap: 20px;
+      }
+
+      .cover-wrap {
+        max-width: 240px;
+        margin: 0 auto;
+      }
+
+      .nav-links {
+        gap: 14px;
+        font-size: 0.86rem;
+      }
+
+      .episode-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .ep-action {
+        display: flex;
+      }
+
+      .read-pill {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <span class="brand-mark">V</span>
+        <span>VARNOVYA</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#featured">Featured</a>
+        <a href="#episodes">Episodes</a>
+        <a href="#community">Community</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Series Switcher (Automatically hides if there is only 1 comic) -->
+    <div id="seriesTabs" class="series-tabs"></div>
+
+    <!-- Hero / Featured Comic -->
+    <section id="featured" class="hero-card">
+      <div class="cover-wrap" id="heroCoverWrap"></div>
+      <div>
+        <div class="badge-row" id="heroBadges"></div>
+        <h1 class="hero-title" id="heroTitle">Loading...</h1>
+        <p class="hero-summary" id="heroSummary"></p>
+        <div class="hero-meta" id="heroMeta"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" id="startReadingBtn">Read Episode 1</button>
+          <a href="#episodes" class="btn btn-secondary">All Episodes</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Episodes Section -->
+    <section id="episodes">
+      <div class="section-head">
+        <h2 class="section-title">Episodes</h2>
+        <span class="episode-count" id="episodeCount">0 Episodes</span>
+      </div>
+      <div class="episodes-grid" id="episodesGrid"></div>
+    </section>
+
+    <!-- Community / Social Section -->
+    <section id="community" class="community-box">
+      <h2>Follow Varnovya</h2>
+      <p>Get instant alerts for new episodes, sneak peeks, and upcoming comic releases.</p>
+      <div class="social-links" id="socialLinks"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; <span id="currentYear"></span> <strong>Varnovya</strong>. All Rights Reserved. Original Digital Comics.</p>
+  </footer>
+
+  <!-- Built-in PDF Reader Modal -->
+  <div class="reader-modal" id="readerModal" aria-hidden="true">
+    <div class="reader-bar">
+      <div class="reader-title-wrap">
+        <div class="reader-series" id="readerSeries">Varnovya</div>
+        <div class="reader-ep-title" id="readerEpTitle">Episode</div>
+      </div>
+      <div class="reader-controls">
+        <button class="reader-btn" id="prevEpBtn">&larr; Prev</button>
+        <button class="reader-btn" id="nextEpBtn">Next &rarr;</button>
+        <a class="reader-btn" id="openNewTabBtn" href="#" target="_blank" rel="noopener noreferrer">Open PDF</a>
+        <button class="reader-btn close-btn" id="closeReaderBtn">Close &times;</button>
+      </div>
+    </div>
+    <div class="reader-body" id="readerBody"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. VARNOVYA SITE SETTINGS (Yahan apne Telegram / Instagram links dalna)
+    // =========================================================================
+    const SITE_CONFIG = {
+      socials: [
+        { name: "Join Telegram", url: "https://t.me/varnovya" },
+        { name: "Follow Instagram", url: "https://instagram.com/varnovya" }
+      ]
+    };
+
+    // =========================================================================
+    // 2. COMICS & EPISODES DATA (Yahan apni story, cover aur PDF link update karo)
+    //    TIP: Google Drive PDF link (Anyone with link) ya GitHub PDF link
+    //    (jaise "episodes/ep1.pdf") dono directly kaam karenge.
+    // =========================================================================
+    const COMICS_DATA = [
+      {
+        id: "series-1",
+        title: "Varnovya: First Chronicle",
+        genres: ["Original Series", "Drama", "Ongoing"],
+        status: "Ongoing",
+        author: "Varnovya Studios",
+        cover: "", // Yahan cover image ka link ya path dalo (e.g. "images/cover1.jpg")
+        summary:
+          "Welcome to Varnovya's official comic hub. Replace this summary with your comic's main storyline, characters, and hook so readers immediately want to click Episode 1.",
+        episodes: [
+          {
+            number: "Episode 01",
+            title: "The Beginning",
+            description: "The story begins here. Click to open the comic PDF directly inside the Varnovya reader.",
+            date: "Released: Dec 2026",
+            thumb: "", // Optional thumbnail image path
+            pdfUrl: "" // Yahan Episode 1 ka Google Drive link ya "episodes/ep1.pdf" dalo
+          },
+          {
+            number: "Episode 02",
+            title: "Coming Soon",
+            description: "The next chapter is in production. Stay tuned on Varnovya Telegram for the release alert.",
+            date: "Upcoming",
+            thumb: "",
+            pdfUrl: "" // Jab ready ho, tab Episode 2 ka PDF link yahan paste kar dena
+          }
+        ]
+      }
+      // Nayi comic series add karne ke liye upar wale { ... } block ko copy karke yahan comma (,) ke baad paste kar dena.
+    ];
+
+    // =========================================================================
+    // 3. APP LOGIC (Isko change karne ki zaroorat nahi hai)
+    // =========================================================================
+    let activeSeriesIndex = 0;
+    let activeEpisodeIndex = 0;
+
+    const seriesTabsEl = document.getElementById("seriesTabs");
+    const heroCoverWrap = document.getElementById("heroCoverWrap");
+    const heroBadges = document.getElementById("heroBadges");
+    const heroTitle = document.getElementById("heroTitle");
+    const heroSummary = document.getElementById("heroSummary");
+    const heroMeta = document.getElementById("heroMeta");
+    const startReadingBtn = document.getElementById("startReadingBtn");
+    const episodeCount = document.getElementById("episodeCount");
+    const episodesGrid = document.getElementById("episodesGrid");
+    const socialLinksEl = document.getElementById("socialLinks");
+
+    const readerModal = document.getElementById("readerModal");
+    const readerSeries = document.getElementById("readerSeries");
+    const readerEpTitle = document.getElementById("readerEpTitle");
+    const readerBody = document.getElementById("readerBody");
+    const prevEpBtn = document.getElementById("prevEpBtn");
+    const nextEpBtn = document.getElementById("nextEpBtn");
+    const openNewTabBtn = document.getElementById("openNewTabBtn");
+    const closeReaderBtn = document.getElementById("closeReaderBtn");
+
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+    // Auto-convert Google Drive share links into embeddable preview URLs
+    function getEmbedPdfUrl(rawUrl) {
+      if (!rawUrl || !rawUrl.trim()) return "";
+      const url = rawUrl.trim();
+      const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (driveMatch && driveMatch[1]) {
+        return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+      }
+      return url;
+    }
+
+    function renderSocials() {
+      socialLinksEl.innerHTML = SITE_CONFIG.socials
+        .map(
+          (item) =>
+            `<a class="btn btn-secondary" href="${item.url}" target="_blank" rel="noopener noreferrer">${item.name}</a>`
+        )
+        .join("");
+    }
+
+    function renderSeriesTabs() {
+      if (COMICS_DATA.length <= 1) {
+        seriesTabsEl.style.display = "none";
+        return;
+      }
+      seriesTabsEl.style.display = "flex";
+      seriesTabsEl.innerHTML = COMICS_DATA.map(
+        (series, idx) =>
+          `<button class="series-tab ${idx === activeSeriesIndex ? "active" : ""}" onclick="selectSeries(${idx})">${series.title}</button>`
+      ).join("");
+    }
+
+    function selectSeries(index) {
+      activeSeriesIndex = index;
+      renderSeriesTabs();
+      renderActiveSeries();
+    }
+
+    function renderActiveSeries() {
+      const series = COMICS_DATA[activeSeriesIndex];
+
+      // Cover
+      if (series.cover) {
+        heroCoverWrap.innerHTML = `<img src="${series.cover}" alt="${series.title}" onerror="this.parentElement.innerHTML='<div class=cover-fallback>VARNOVYA<br>COVER</div>'" />`;
+      } else {
+        heroCoverWrap.innerHTML = `<div class="cover-fallback">VARNOVYA<br><span style="font-size:0.8rem;font-weight:400;opacity:0.75;">Cover Image</span></div>`;
+      }
+
+      // Badges
+      heroBadges.innerHTML = series.genres
+        .map((g, i) => `<span class="badge ${i > 0 ? "neutral" : ""}">${g}</span>`)
+        .join("");
+
+      // Title, Summary, Meta
+      heroTitle.textContent = series.title;
+      heroSummary.textContent = series.summary;
+      heroMeta.innerHTML = `
+        <span>Creator: <strong>${series.author}</strong></span>
+        <span>Status: <strong>${series.status}</strong></span>
+        <span>Episodes: <strong>${series.episodes.length}</strong></span>
+      `;
+
+      // Start Reading Button
+      if (series.episodes.length > 0) {
+        startReadingBtn.textContent = `Read ${series.episodes[0].number}`;
+        startReadingBtn.onclick = () => openReader(activeSeriesIndex, 0);
+      }
+
+      // Episode Count
+      const total = series.episodes.length;
+      episodeCount.textContent = `${total} ${total === 1 ? "Episode" : "Episodes"}`;
+
+      // Episodes List
+      episodesGrid.innerHTML = series.episodes
+        .map((ep, idx) => {
+          const hasPdf = Boolean(ep.pdfUrl && ep.pdfUrl.trim());
+          const thumbHtml = ep.thumb
+            ? `<img src="${ep.thumb}" alt="${ep.title}" onerror="this.parentElement.textContent='#${idx + 1}'" />`
+            : `#${String(idx + 1).padStart(2, "0")}`;
+
+          return `
+            <article class="episode-card" onclick="openReader(${activeSeriesIndex}, ${idx})">
+              <div class="ep-left">
+                <div class="ep-thumb">${thumbHtml}</div>
+                <div class="ep-info">
+                  <div class="ep-number">${ep.number}</div>
+                  <h3 class="ep-title">${ep.title}</h3>
+                  <p class="ep-desc">${ep.description}</p>
+                  <div class="ep-date">${ep.date}</div>
+                </div>
+              </div>
+              <div class="ep-action">
+                <span class="read-pill ${hasPdf ? "" : "soon"}">${hasPdf ? "Read PDF" : "Coming Soon"}</span>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function openReader(seriesIdx, epIdx) {
+      activeSeriesIndex = seriesIdx;
+      activeEpisodeIndex = epIdx;
+
+      const series = COMICS_DATA[seriesIdx];
+      const ep = series.episodes[epIdx];
+
+      readerSeries.textContent = series.title;
+      readerEpTitle.textContent = `${ep.number}: ${ep.title}`;
+
+      prevEpBtn.disabled = epIdx <= 0;
+      nextEpBtn.disabled = epIdx >= series.episodes.length - 1;
+
+      const embedUrl = getEmbedPdfUrl(ep.pdfUrl);
+
+      if (embedUrl) {
+        openNewTabBtn.style.display = "inline-flex";
+        openNewTabBtn.href = ep.pdfUrl.trim();
+        readerBody.innerHTML = `<iframe class="reader-iframe" src="${embedUrl}" allow="autoplay" title="${ep.title}"></iframe>`;
+      } else {
+        openNewTabBtn.style.display = "none";
+        readerBody.innerHTML = `
+          <div class="reader-empty">
+            <h3>PDF Abhi Upload Nahi Hua Hai</h3>
+            <p>Is episode ka PDF link abhi add nahi kiya gaya hai. Jaise hi aap <strong>pdfUrl</strong> mein Google Drive ya GitHub PDF link dalenge, comic yahin khul jayegi.</p>
+          </div>
+        `;
+      }
+
+      readerModal.classList.add("open");
+      readerModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeReader() {
+      readerModal.classList.remove("open");
+      readerModal.setAttribute("aria-hidden", "true");
+      readerBody.innerHTML = "";
+      document.body.style.overflow = "";
+    }
+
+    prevEpBtn.addEventListener("click", () => {
+      if (activeEpisodeIndex > 0) {
+        openReader(activeSeriesIndex, activeEpisodeIndex - 1);
+      }
+    });
+
+    nextEpBtn.addEventListener("click", () => {
+      const series = COMICS_DATA[activeSeriesIndex];
+      if (activeEpisodeIndex < series.episodes.length - 1) {
+        openReader(activeSeriesIndex, activeEpisodeIndex + 1);
+      }
+    });
+
+    closeReaderBtn.addEventListener("click", closeReader);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && readerModal.classList.contains("open")) {
+        closeReader();
+      }
+    });
+
+    // Initial Render
+    renderSocials();
+    renderSeriesTabs();
+    renderActiveSeries();
+  </script>
+</body>
+</html>
